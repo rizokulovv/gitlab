@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe H1: the screen after a game</title>
+<!--
+  HOW TO EDIT THIS FILE
+
+  1. Copy the template to your folder:  cp materials/wireframes/h1_after_game_eng.html src/wireframe.html
+  2. Open src/wireframe.html in an editor and in a browser. After each save,
+     refresh the page in the browser (F5).
+  3. Change only what is below the «YOUR WIREFRAME» line. Don’t touch the styles (<style>).
+
+  Building blocks — copy a whole line and change the text:
+    <div class="box">A block with text</div>
+    <div class="btn">Button</div>
+    <div class="btn main">Main button</div>
+    <p class="muted">A small caption</p>
+
+  Marks:
+    class="... new"   — the element wasn’t there, it appeared (yellow frame). Example: <div class="btn new">Review the mistake</div>
+    class="... gone"  — the element is removed (pale and crossed out). Put it in «After» so that it’s visible what disappeared.
+    <span class="mark">1</span> — the number of a mark. Under the wireframe, in «What changed and why», item 1 explains it.
+
+  No pictures, no links to the internet, no scripts — the wireframe must open for the reviewer without a network.
+-->
+<style>
+:root { --line: #8c959f; --soft: #f2f3f5; --text: #1f2328; --muted: #57606a; --new: #fff3b0; --newline: #bf8700; }
+* { box-sizing: border-box; }
+body { font-family: sans-serif; color: var(--text); background: #fff; margin: 0; padding: 16px; line-height: 1.35; }
+.stamp { position: fixed; top: 8px; right: 12px; font-size: 12px; border: 1px dashed var(--text); padding: 2px 6px; background: #fff; z-index: 10; }
+h1 { font-size: 20px; margin: 0 0 4px; padding-right: 180px; }
+h2 { font-size: 16px; margin: 20px 0 8px; }
+.check { border-left: 4px solid var(--newline); background: #fff8c5; padding: 8px 10px; margin: 12px 0; font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; margin: 8px 0 16px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 1000px) { .compare { grid-template-columns: 1fr; } }
+.screen { border: 2px solid var(--line); border-radius: 6px; padding: 10px; min-width: 0; }
+.screen > h2 { margin: 0 0 8px; }
+.bar { border: 1px solid var(--line); padding: 6px 8px; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.row { display: flex; gap: 10px; align-items: flex-start; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.box { border: 1px solid var(--line); background: var(--soft); padding: 8px; font-size: 13px; }
+.board { aspect-ratio: 1; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px;
+         background: repeating-conic-gradient(#d0d7de 0 25%, #f6f8fa 0 50%) 0 0 / 25% 25%; }
+.board span { background: #fff; padding: 2px 6px; border: 1px solid var(--line); }
+.btn { border: 1px solid var(--text); border-radius: 4px; padding: 6px 10px; text-align: center; font-size: 13px; background: #fff; }
+.btn.main { font-weight: bold; border-width: 2px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tile { border: 1px solid var(--line); background: #fff; padding: 10px 4px; text-align: center; font-size: 15px; }
+.tile small { display: block; font-size: 11px; color: var(--muted); }
+.menu { border: 1px solid var(--line); background: #fff; padding: 4px 8px; font-size: 12px; }
+.menu div { padding: 2px 0; }
+.muted { color: var(--muted); font-size: 12px; margin: 0; }
+.new { outline: 3px dashed var(--newline); outline-offset: 1px; background: var(--new); }
+.gone { opacity: .35; text-decoration: line-through; }
+.mark { display: inline-block; min-width: 18px; height: 18px; border-radius: 9px; background: var(--text); color: #fff; font-size: 11px; font-weight: bold;
+        text-align: center; line-height: 18px; margin-right: 4px; text-decoration: none; }
+.fields p { margin: 4px 0 12px; }
+.fields b { display: block; }
+</style>
+</head>
+<body>
+<div class="stamp">Training prototype, not Lichess</div>
+
+<h1>H1. After a loss — a dead end: the screen after a game</h1>
+<p class="muted">Task 5. A «before / after» wireframe. Template: h1_after_game_eng.html</p>
+
+<div class="check">«Before» is a sketch from memory. Check it against a screenshot from <code>materials/screens/</code> or against the live site
+and correct it if something is wrong: on the left there must be the real screen that a newcomer sees.</div>
+
+<div class="legend">
+  <span class="btn new">new element</span>
+  <span class="btn gone">removed element</span>
+  <span><span class="mark">1</span> mark — explanation below</span>
+</div>
+
+<!-- ============================ YOUR WIREFRAME ============================ -->
+
+<div class="compare">
+
+<section class="screen">
+<h2>Before</h2>
+<div class="bar"><b>lichess</b><span>Play</span><span>Puzzles</span><span>Learn</span><span>Watch</span><span>Community</span><span>Tools</span><span style="margin-left:auto">newcomer_nick</span></div>
+<div class="row">
+  <div class="col" style="flex:0.9">
+    <div class="box">Blitz 3+0 · Rated<br>Checkmate · White is victorious</div>
+    <div class="box">Game chat<br><span class="muted">no messages</span></div>
+  </div>
+  <div class="col" style="flex:1.6">
+    <div class="board"><span>Board: final position</span></div>
+  </div>
+  <div class="col" style="flex:1">
+    <div class="box">Opponent 1523 · 1:12</div>
+    <div class="box">Game moves<br>1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7#<br><b>1–0</b></div>
+    <div class="box">newcomer_nick 1500? → 1318? · 2:41</div>
+    <div class="btn main">Rematch</div>
+    <div class="btn">New opponent</div>
+    <div class="btn">Analysis board</div>
+  </div>
+</div>
+</section>
+
+<section class="screen">
+<h2>After <span class="muted">(a newcomer, right after a lost game; for everyone else the screen is the same as «Before»)</span></h2>
+<div class="bar"><b>lichess</b><span>Play</span><span>Puzzles</span><span>Learn</span><span>Watch</span><span>Community</span><span>Tools</span><span style="margin-left:auto">newcomer_nick</span></div>
+<div class="row">
+  <div class="col" style="flex:0.9">
+    <div class="box">Blitz 3+0 · Rated<br>Checkmate · White is victorious</div>
+    <div class="box">Game chat<br><span class="muted">no messages</span></div>
+  </div>
+  <div class="col" style="flex:1.6">
+    <div class="board"><span>Board: final position</span></div>
+  </div>
+  <div class="col" style="flex:1">
+    <div class="box">Opponent 1523 · 1:12</div>
+    <div class="box">Game moves<br>1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7#<br><b>1–0</b></div>
+    <div class="box">newcomer_nick 1500? → 1318? · 2:41</div>
+    <div class="box new">
+      <span class="mark">1</span><b>Learn from this game</b>
+      <div class="btn main new" style="margin-top:6px"><span class="mark">2</span>Show my mistake</div>
+      <div class="btn new" style="margin-top:6px"><span class="mark">3</span>Try a puzzle</div>
+      <p class="muted" style="margin-top:6px"><span class="mark">4</span><u>Hide</u></p>
+    </div>
+    <div class="btn main"><span class="mark">5</span>Rematch</div>
+    <div class="btn">New opponent</div>
+    <div class="btn">Analysis board</div>
+  </div>
+</div>
+</section>
+
+</div>
+
+<h2>What changed and why</h2>
+<ol>
+  <li><span class="mark">1</span> Yangi blok «Learn from this game». Faqat yangi foydalanuvchiga (hisob 7 kundan kam oldin ochilgan) va faqat yutqazilgan partiyadan keyin ko‘rinadi. Bu <b>H1</b> («Mag‘lubiyatdan keyin — boshi berk ko‘cha») ni tekshiradi: hozir yutqazgan odam faqat «Rematch» / «New opponent» ni ko‘radi va nima qilish kerakligi aytilmaydi. Blok partiya natijasidan pastda, taxtaning yonida turadi, hech narsani yopmaydi.</li>
+  <li><span class="mark">2</span> «Show my mistake» (asosiy tugma bloki ichida). Bir klik bilan mavjud tahlil taxtasi ochiladi, kompyuter tahlili so‘raladi va «Learn from your mistakes» rejimi tayyor bo‘ladi. Hozir yo‘l: «Analysis board» → tahlilni so‘rash → kutish → «Learn from your mistakes» (≥ 3 klik, tavsif bo‘yicha). Tahlil faqat bosilganda ishlaydi (server: 0.5 ₽ / partiya).</li>
+  <li><span class="mark">3</span> «Try a puzzle». Mavjud masalalardan bittasini ochadi (yangi kontent yozilmaydi). Bu <b>H5</b> («Masala — tez muvaffaqiyat»): yutqazganlar orasida 0-kunda masala yechganlar ko‘proq qaytadi (34.5% ga qarshi 24.1%, ex03.md).</li>
+  <li><span class="mark">4</span> «Hide» — blokni bir klikda yopadi va shu foydalanuvchiga boshqa ko‘rsatmaydi (ro‘yxatdan o‘tgandan keyin ham, keyingi partiyalarda ham). Rozilik bilan bir xil oson (bitta klik), hech qanday tasdiqlash oynasi yo‘q.</li>
+  <li><span class="mark">5</span> Mavjud tugmalar o‘zgarmagan: «Rematch» (asosiy), «New opponent», «Analysis board». Tajribali o‘yinchilar uchun ekranda hech narsa o‘zgarmaydi; yangi foydalanuvchi esa avvalgi yo‘lni ham ko‘radi — hech narsa olib tashlanmaydi, faqat qo‘shiladi.</li>
+</ol>
+<p class="muted">«Before» ni skrinshot bilan solishtirdim (<code>materials/screens/game_analysis_eng.png</code>): partiyadan keyingi tahlil ekranida «Computer analysis» yorlig‘i va faqat tahlildan keyin paydo bo‘ladigan ko‘k «LEARN FROM YOUR MISTAKES» tugmasi bor — shuning uchun mark 2 yo‘lni qisqartiradi. Partiya tugagan ekranning o‘zi (3 ta tugma) shablon bo‘yicha qoldirildi va skrinshotda alohida yo‘q — bu tavsif.</p>
+
+<div class="fields">
+<h2>Three questions about the wireframe</h2>
+<p><b>Who sees the change?</b> Faqat yangi foydalanuvchilar: ro‘yxatdan o‘tganiga ≤ 7 kun bo‘lgan hisob, va faqat shu yutqazilgan partiyadan keyin. Sayt buni mavjud ma’lumotlardan aniqlaydi (hisob ochilgan sana va partiya natijasi) — yangi ma’lumot yig‘ilmaydi. Anonim o‘yinchilar blokni ko‘rmaydi. Oyiga: sentabr ma’lumotlari bo‘yicha 0-kunning o‘zida ≥ 3624 kishi (kamida bitta partiyani yutqazgan), shundan 1157 tasi — hammasini yutqazgan (ex04.md, ex05.md).</p>
+<p><b>How to opt out of it?</b> «Hide» — blok ichida, 1 klik, tasdiqlashsiz; blok shu odamga boshqa ko‘rinmaydi. Blok partiyani, «Rematch» tugmasini va natijani yopmaydi, qaytib o‘ynash uchun hech narsa qo‘shimcha bosish talab qilmaydi.</p>
+<p><b>New lines of text.</b> To‘rtta qisqa yozuv, hammasi tugma/sarlavha (tarjima 1–2 hafta, <code>budget_eng.md</code>): «Learn from this game», «Show my mistake», «Try a puzzle», «Hide». Uzun tushuntirish matni yo‘q — shu sababli tarjimalar 6 haftalik muddatga to‘sqinlik qilmaydi. Tarjimagacha foydalanuvchi ingliz tilida ko‘radi.</p>
+</div>
+
+</body>
+</html>
