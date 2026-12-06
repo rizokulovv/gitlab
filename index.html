@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: the screen after a lost game (H1)</title>
+<style>
+:root { --bg:#e9e6e2; --card:#fff; --line:#d9d6d1; --text:#262421; --muted:#6b6862; --blue:#3a8ee6; --blue-d:#2b78c7; --green:#629924; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:"Noto Sans","Segoe UI",system-ui,sans-serif; font-size:14px; line-height:1.4; }
+.stamp { position:fixed; top:8px; right:12px; font-size:12px; border:1px dashed var(--text); padding:2px 6px; background:#fff; z-index:10; }
+.top { background:#fff; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; padding:8px 24px; min-height:52px; padding-right:220px; }
+.top b { font-size:20px; letter-spacing:.5px; margin-right:12px; }
+.top span { color:var(--muted); }
+.wrap > * { min-width:0; }
+.wrap { display:grid; grid-template-columns:230px minmax(320px,480px) 340px; gap:18px; max-width:1120px; margin:22px auto; padding:0 16px; align-items:start; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:4px; padding:12px 14px; margin-bottom:12px; }
+.card h3 { margin:0 0 4px; font-size:14px; }
+.muted { color:var(--muted); font-size:12px; }
+.moves { max-height:150px; overflow:auto; font-size:13px; }
+.moves div { display:flex; gap:10px; padding:1px 0; }
+.moves i { color:var(--muted); font-style:normal; width:20px; }
+.result { font-weight:700; text-align:center; margin-top:6px; }
+.player { display:flex; justify-content:space-between; }
+.rating { color:#c33; font-weight:700; }
+button { font:inherit; cursor:pointer; border-radius:4px; border:1px solid #b9b5ae; background:#f5f4f2; color:var(--text); padding:9px 12px; width:100%; margin-top:8px; text-align:center; }
+button:hover { background:#ecebe8; }
+button.rematch { font-weight:700; border:2px solid var(--text); background:#fff; }
+button.primary { background:var(--blue); border-color:var(--blue-d); color:#fff; font-weight:700; }
+button.primary:hover { background:var(--blue-d); }
+.learn { border:2px solid var(--blue); background:#f3f8fe; }
+.learn .row { display:flex; justify-content:space-between; align-items:baseline; }
+.learn .hide { width:auto; margin:0; padding:5px 14px; min-height:36px; font-size:13px; background:#fff; }
+.note { margin:8px 0 0; font-size:12px; color:var(--muted); }
+.hint { display:none; margin-top:8px; padding:6px 8px; background:#fff8c5; border-left:3px solid #bf8700; font-size:12px; }
+.board-wrap { border-radius:3px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.25); line-height:0; }
+.clock { display:flex; justify-content:space-between; margin:6px 2px; font-size:13px; }
+.chat { height:150px; color:var(--muted); font-size:12px; }
+@media (max-width:900px){
+  .wrap { grid-template-columns:1fr; }
+  .col-right { display:contents; }
+  .col-board { order:1; } .learn { order:2; } .actions { order:3; } .moves-card { order:4; } .col-left { order:5; }
+  .top { padding-right:24px; }
+  .stamp { position:static; display:inline-block; margin:6px 16px 0; }
+}
+</style>
+</head>
+<body>
+<div class="stamp">Training prototype, not Lichess</div>
+<div class="top"><b>chess&nbsp;training</b><span>Play</span><span>Puzzles</span><span>Learn</span><span>Watch</span><span>Community</span><span>Tools</span><span style="margin-left:auto">newcomer_nick</span></div>
+
+<div class="wrap">
+  <div class="col-left">
+    <div class="card"><h3>Blitz 3+0 · Rated</h3><div class="muted">2 minutes ago</div>
+      <div class="result" style="text-align:left;font-weight:400;margin-top:8px">○ opponent_1523<br>● newcomer_nick</div>
+      <div class="result">Checkmate · White is victorious</div></div>
+    <div class="card chat"><h3>Game chat</h3>no messages</div>
+  </div>
+
+  <div class="col-board">
+    <div class="clock"><span>opponent_1523 · 1523</span><span>1:12</span></div>
+    <div class="board-wrap"><svg viewBox="0 0 480 480" width="100%" role="img" aria-label="Final position after 4. Qxf7 checkmate"><rect x="0" y="0" width="60" height="60" fill="#f0d9b5"/><rect x="60" y="0" width="60" height="60" fill="#b58863"/><rect x="120" y="0" width="60" height="60" fill="#f0d9b5"/><rect x="180" y="0" width="60" height="60" fill="#b58863"/><rect x="240" y="0" width="60" height="60" fill="#f0d9b5"/><rect x="300" y="0" width="60" height="60" fill="#b58863"/><rect x="360" y="0" width="60" height="60" fill="#f0d9b5"/><rect x="420" y="0" width="60" height="60" fill="#b58863"/><rect x="0" y="60" width="60" height="60" fill="#b58863"/><rect x="60" y="60" width="60" height="60" fill="#f0d9b5"/><rect x="120" y="60" width="60" height="60" fill="#b58863"/><rect x="180" y="60" width="60" height="60" fill="#f0d9b5"/><rect x="240" y="60" width="60" height="60" fill="#b58863"/><rect x="300" y="60" width="60" height="60" fill="#f0d9b5"/><rect x="360" y="60" width="60" height="60" fill="#b58863"/><rect x="420" y="60" width="60" height="60" fill="#f0d9b5"/><rect x="0" y="120" width="60" height="60" fill="#f0d9b5"/><rect x="60" y="120" width="60" height="60" fill="#b58863"/><rect x="120" y="120" width="60" height="60" fill="#f0d9b5"/><rect x="180" y="120" width="60" height="60" fill="#b58863"/><rect x="240" y="120" width="60" height="60" fill="#f0d9b5"/><rect x="300" y="120" width="60" height="60" fill="#b58863"/><rect x="360" y="120" width="60" height="60" fill="#f0d9b5"/><rect x="420" y="120" width="60" height="60" fill="#b58863"/><rect x="0" y="180" width="60" height="60" fill="#b58863"/><rect x="60" y="180" width="60" height="60" fill="#f0d9b5"/><rect x="120" y="180" width="60" height="60" fill="#b58863"/><rect x="180" y="180" width="60" height="60" fill="#f0d9b5"/><rect x="240" y="180" width="60" height="60" fill="#b58863"/><rect x="300" y="180" width="60" height="60" fill="#f0d9b5"/><rect x="360" y="180" width="60" height="60" fill="#b58863"/><rect x="420" y="180" width="60" height="60" fill="#f0d9b5"/><rect x="0" y="240" width="60" height="60" fill="#f0d9b5"/><rect x="60" y="240" width="60" height="60" fill="#b58863"/><rect x="120" y="240" width="60" height="60" fill="#f0d9b5"/><rect x="180" y="240" width="60" height="60" fill="#b58863"/><rect x="240" y="240" width="60" height="60" fill="#f0d9b5"/><rect x="300" y="240" width="60" height="60" fill="#b58863"/><rect x="360" y="240" width="60" height="60" fill="#f0d9b5"/><rect x="420" y="240" width="60" height="60" fill="#b58863"/><rect x="0" y="300" width="60" height="60" fill="#b58863"/><rect x="60" y="300" width="60" height="60" fill="#f0d9b5"/><rect x="120" y="300" width="60" height="60" fill="#b58863"/><rect x="180" y="300" width="60" height="60" fill="#f0d9b5"/><rect x="240" y="300" width="60" height="60" fill="#b58863"/><rect x="300" y="300" width="60" height="60" fill="#f0d9b5"/><rect x="360" y="300" width="60" height="60" fill="#b58863"/><rect x="420" y="300" width="60" height="60" fill="#f0d9b5"/><rect x="0" y="360" width="60" height="60" fill="#f0d9b5"/><rect x="60" y="360" width="60" height="60" fill="#b58863"/><rect x="120" y="360" width="60" height="60" fill="#f0d9b5"/><rect x="180" y="360" width="60" height="60" fill="#b58863"/><rect x="240" y="360" width="60" height="60" fill="#f0d9b5"/><rect x="300" y="360" width="60" height="60" fill="#b58863"/><rect x="360" y="360" width="60" height="60" fill="#f0d9b5"/><rect x="420" y="360" width="60" height="60" fill="#b58863"/><rect x="0" y="420" width="60" height="60" fill="#b58863"/><rect x="60" y="420" width="60" height="60" fill="#f0d9b5"/><rect x="120" y="420" width="60" height="60" fill="#b58863"/><rect x="180" y="420" width="60" height="60" fill="#f0d9b5"/><rect x="240" y="420" width="60" height="60" fill="#b58863"/><rect x="300" y="420" width="60" height="60" fill="#f0d9b5"/><rect x="360" y="420" width="60" height="60" fill="#b58863"/><rect x="420" y="420" width="60" height="60" fill="#f0d9b5"/><rect x="300" y="60" width="60" height="60" fill="rgba(155,199,0,.41)"/><rect x="240" y="0" width="60" height="60" fill="rgba(220,50,50,.55)"/><text x="30.0" y="43.199999999999996" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♜︎</text><text x="150.0" y="43.199999999999996" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♝︎</text><text x="210.0" y="43.199999999999996" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♛︎</text><text x="270.0" y="43.199999999999996" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♚︎</text><text x="330.0" y="43.199999999999996" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♝︎</text><text x="450.0" y="43.199999999999996" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♜︎</text><text x="30.0" y="103.19999999999999" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="90.0" y="103.19999999999999" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="150.0" y="103.19999999999999" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="210.0" y="103.19999999999999" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="330.0" y="103.19999999999999" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♛︎</text><text x="390.0" y="103.19999999999999" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="450.0" y="103.19999999999999" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="150.0" y="163.2" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♞︎</text><text x="330.0" y="163.2" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♞︎</text><text x="270.0" y="223.2" text-anchor="middle" font-size="46" fill="#1c1c1c" stroke="#fff" stroke-width="0.6" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="150.0" y="283.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♝︎</text><text x="270.0" y="283.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="30.0" y="403.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="90.0" y="403.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="150.0" y="403.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="210.0" y="403.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="330.0" y="403.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="390.0" y="403.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="450.0" y="403.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♟︎</text><text x="30.0" y="463.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♜︎</text><text x="90.0" y="463.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♞︎</text><text x="150.0" y="463.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♝︎</text><text x="270.0" y="463.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♚︎</text><text x="390.0" y="463.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♞︎</text><text x="450.0" y="463.2" text-anchor="middle" font-size="46" fill="#fff" stroke="#1c1c1c" stroke-width="1.4" paint-order="stroke" font-family="'Noto Sans Symbols 2','DejaVu Sans','Segoe UI Symbol',sans-serif">♜︎</text><text x="56" y="476" text-anchor="end" font-size="10" fill="#f0d9b5" font-family="sans-serif">a</text><text x="3" y="11" font-size="10" fill="#b58863" font-family="sans-serif">8</text><text x="116" y="476" text-anchor="end" font-size="10" fill="#b58863" font-family="sans-serif">b</text><text x="3" y="71" font-size="10" fill="#f0d9b5" font-family="sans-serif">7</text><text x="176" y="476" text-anchor="end" font-size="10" fill="#f0d9b5" font-family="sans-serif">c</text><text x="3" y="131" font-size="10" fill="#b58863" font-family="sans-serif">6</text><text x="236" y="476" text-anchor="end" font-size="10" fill="#b58863" font-family="sans-serif">d</text><text x="3" y="191" font-size="10" fill="#f0d9b5" font-family="sans-serif">5</text><text x="296" y="476" text-anchor="end" font-size="10" fill="#f0d9b5" font-family="sans-serif">e</text><text x="3" y="251" font-size="10" fill="#b58863" font-family="sans-serif">4</text><text x="356" y="476" text-anchor="end" font-size="10" fill="#b58863" font-family="sans-serif">f</text><text x="3" y="311" font-size="10" fill="#f0d9b5" font-family="sans-serif">3</text><text x="416" y="476" text-anchor="end" font-size="10" fill="#f0d9b5" font-family="sans-serif">g</text><text x="3" y="371" font-size="10" fill="#b58863" font-family="sans-serif">2</text><text x="476" y="476" text-anchor="end" font-size="10" fill="#b58863" font-family="sans-serif">h</text><text x="3" y="431" font-size="10" fill="#f0d9b5" font-family="sans-serif">1</text></svg></div>
+    <div class="clock"><span>newcomer_nick · <span class="rating">1500? → 1318?</span></span><span>2:41</span></div>
+  </div>
+
+  <div class="col-right">
+    <div class="card moves-card"><h3>Game moves</h3>
+      <div class="moves"><div><i>1.</i> e4 e5</div><div><i>2.</i> Bc4 Nc6</div><div><i>3.</i> Qh5 Nf6</div><div><i>4.</i> Qxf7#</div></div>
+      <div class="result">1–0</div></div>
+
+    <div class="card learn" id="learn">
+      <div class="row"><h3>Learn from this game</h3><button class="hide" id="hide" type="button">Hide</button></div>
+      <button class="primary" id="mistake">Show my mistake</button>
+      <button id="puzzle">Try a puzzle</button>
+      <p class="note">Computer analysis runs only if you press the button.</p>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <div class="actions">
+      <button class="rematch">Rematch</button>
+      <button>New opponent</button>
+      <button>Analysis board</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  var hint = document.getElementById('hint');
+  function show(t){ hint.textContent = t; hint.style.display = 'block'; }
+  document.getElementById('mistake').onclick = function(){ show('Prototype: in the real screen this opens the analysis board with the computer analysis already requested and “Learn from your mistakes” ready.'); };
+  document.getElementById('puzzle').onclick  = function(){ show('Prototype: in the real screen this opens one existing puzzle.'); };
+  function hideBlock(){ document.getElementById('learn').style.display = 'none'; }
+  var h = document.getElementById('hide');
+  h.onclick = hideBlock;
+</script>
+</body>
+</html>
